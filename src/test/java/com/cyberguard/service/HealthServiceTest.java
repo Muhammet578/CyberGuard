@@ -16,7 +16,5 @@ public class HealthServiceTest {
         assertEquals("CyberGuard", result.get("application"));
         assertEquals("UP", result.get("status"));
         assertEquals("0.0.1", result.get("version"));
-
-
     }
 }
