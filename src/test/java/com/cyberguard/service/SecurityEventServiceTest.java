@@ -3,6 +3,7 @@ package com.cyberguard.service;
 import com.cyberguard.model.EventType;
 import com.cyberguard.model.SecurityEvent;
 import com.cyberguard.model.Severity;
+import com.cyberguard.repository.SecurityEventRepository;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,7 +12,7 @@ public class SecurityEventServiceTest {
 
     @Test
     public void testSecurityEventService() {
-        SecurityEventService service = new SecurityEventService();
+        SecurityEventService service = new SecurityEventService(new SecurityEventRepository());
         SecurityEvent event = service.createEvent(
                 "Failed login",
                 EventType.LOGIN_FAILED,
@@ -25,6 +26,6 @@ public class SecurityEventServiceTest {
         assertEquals("muhammet", event.getUsername());
         assertEquals(Severity.LOW, event.getSeverity());
         assertNotNull(event.getTimestamp());
-        assertNull(event.getId());
+        assertEquals(1L, event.getId());
     }
 }
