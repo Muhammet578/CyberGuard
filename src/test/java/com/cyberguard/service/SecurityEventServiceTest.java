@@ -6,6 +6,8 @@ import com.cyberguard.model.Severity;
 import com.cyberguard.repository.SecurityEventRepository;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SecurityEventServiceTest {
@@ -27,5 +29,28 @@ public class SecurityEventServiceTest {
         assertEquals(Severity.LOW, event.getSeverity());
         assertNotNull(event.getTimestamp());
         assertEquals(1L, event.getId());
+    }
+
+    @Test
+    public void shouldReturnAllCreatedEvents() {
+        SecurityEventService service = new SecurityEventService(new SecurityEventRepository());
+        SecurityEvent event1 = service.createEvent(
+                "Failed login",
+                EventType.LOGIN_FAILED,
+                "192.168.1.10",
+                "Muhammet"
+        );
+
+        SecurityEvent event2 = service.createEvent(
+                "Successful login",
+                EventType.LOGIN_SUCCESS,
+                "192.168.1.20",
+                "alex"
+        );
+
+        List<SecurityEvent> createdEvents = service.getAllEvents();
+        assertEquals(2, createdEvents.size());
+        assertEquals("Muhammet", createdEvents.getFirst().getUsername());
+        assertEquals("alex", createdEvents.getLast().getUsername());
     }
 }

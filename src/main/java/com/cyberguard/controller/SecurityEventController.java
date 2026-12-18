@@ -1,11 +1,10 @@
 package com.cyberguard.controller;
 
 
+import com.cyberguard.dto.CreateSecurityEventRequest;
 import com.cyberguard.model.SecurityEvent;
 import com.cyberguard.service.SecurityEventService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,5 +19,16 @@ public class SecurityEventController {
     @GetMapping("/events")
     public List<SecurityEvent> getAllEvents() {
         return service.getAllEvents();
+    }
+
+    @PostMapping("/events")
+    public SecurityEvent createEvent(@RequestBody CreateSecurityEventRequest createSecurityEventRequest) {
+        return service.createEvent(
+                createSecurityEventRequest.description(),
+                createSecurityEventRequest.eventType(),
+                createSecurityEventRequest.sourceIp(),
+                createSecurityEventRequest.username()
+        );
+        
     }
 }
